@@ -1,0 +1,43 @@
+// lib/features/auth/presentation/widgets/auth_text_field.dart
+import 'package:flutter/material.dart';
+
+class AuthTextField extends StatelessWidget {
+  final TextEditingController controller;
+  final String hintText;
+  final IconData? prefixIcon;
+  final bool obscureText;
+  final TextInputType keyboardType;
+  final FormFieldValidator<String>? validator;
+  final Widget? suffixIcon;
+  final ValueChanged<String>? onChanged;
+
+  const AuthTextField({
+    super.key,
+    required this.controller,
+    required this.hintText,
+    this.prefixIcon,
+    this.obscureText = false,
+    this.keyboardType = TextInputType.text,
+    this.validator,
+    this.suffixIcon,
+    this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return TextFormField(
+      controller: controller,
+      obscureText: obscureText,
+      keyboardType: keyboardType,
+      validator: validator,
+      onChanged: onChanged,
+      decoration: InputDecoration(
+        hintText: hintText,
+        prefixIcon: prefixIcon != null ? Icon(prefixIcon) : null,
+        suffixIcon: suffixIcon,
+        // Uses the theme defined in main.dart's InputDecorationTheme
+      ),
+      style: Theme.of(context).textTheme.bodyMedium, // Ensure text input style is themed
+    );
+  }
+}
